@@ -33,9 +33,13 @@
         // Old links like shineex.com.au/#contact now live on the cleaning page.
         (function () {
             var moved = ['#home', '#about', '#services', '#testimonials', '#partner', '#contact'];
-            if (moved.indexOf(location.hash) !== -1) {
-                location.replace('/commercial-cleaning/' + location.hash);
+            function forward() {
+                if (moved.indexOf(location.hash) !== -1) {
+                    location.replace('/commercial-cleaning/' + location.hash);
+                }
             }
+            forward();
+            window.addEventListener('hashchange', forward);
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
